@@ -1,38 +1,17 @@
-version: "3.9"
 services:
   chatgpt-next-web:
-    profiles: [ "no-proxy" ]
     container_name: chatgpt-next-web
     image: yidadaa/chatgpt-next-web
     ports:
-      - 3000:3000
+      - "3080:3000"
     environment:
-      - OPENAI_API_KEY=$OPENAI_API_KEY
-      - GOOGLE_API_KEY=$GOOGLE_API_KEY
-      - CODE=$CODE
-      - BASE_URL=$BASE_URL
-      - OPENAI_ORG_ID=$OPENAI_ORG_ID
-      - HIDE_USER_API_KEY=$HIDE_USER_API_KEY
-      - DISABLE_GPT4=$DISABLE_GPT4
-      - ENABLE_BALANCE_QUERY=$ENABLE_BALANCE_QUERY
-      - DISABLE_FAST_LINK=$DISABLE_FAST_LINK
-      - OPENAI_SB=$OPENAI_SB
-
-  chatgpt-next-web-proxy:
-    profiles: [ "proxy" ]
-    container_name: chatgpt-next-web-proxy
-    image: yidadaa/chatgpt-next-web
-    ports:
-      - 3000:3000
-    environment:
-      - OPENAI_API_KEY=$OPENAI_API_KEY
-      - GOOGLE_API_KEY=$GOOGLE_API_KEY
-      - CODE=$CODE
-      - PROXY_URL=$PROXY_URL
-      - BASE_URL=$BASE_URL
-      - OPENAI_ORG_ID=$OPENAI_ORG_ID
-      - HIDE_USER_API_KEY=$HIDE_USER_API_KEY
-      - DISABLE_GPT4=$DISABLE_GPT4
-      - ENABLE_BALANCE_QUERY=$ENABLE_BALANCE_QUERY
-      - DISABLE_FAST_LINK=$DISABLE_FAST_LINK
-      - OPENAI_SB=$OPENAI_SB
+      - OPENAI_API_KEY=c2e50d54ebfaff9efb9677cee4819cdfd2d0ceba72a503f4a8ed51f114f39918
+      - BASE_URL=https://api.together.xyz/v1
+      - NEXT_PUBLIC_CUSTOM_MODELS=meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8
+      - HIDE_USER_API_KEY=1
+      - DISABLE_GPT4=1
+      - CUSTOM_TITLE=nerwa
+      - DISABLE_BALANCE_QUERY=1
+      - DISABLE_FAST_LINK=1
+      - DEFAULT_MODEL=meta-llama/Llama-4-Maverick-17B-128E-Instruct-FP8
+    restart: always
